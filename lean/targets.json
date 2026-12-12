@@ -24,6 +24,30 @@
           "value": "该命题精确表达给定有限组线性式何时应当无穷多次同时取素数值。证明须覆盖每组可容许的线性式。否证可给出一组可容许的线性式，使同时取素数值的输入至多有有限个。"
         }
       },
+      "review": {
+        "boundary_cases": "Primes above the family size are automatic after primitivity. A single simultaneous event can have a prime value equal to a local obstructing prime. Positive slopes place such events before a finite threshold for that prime. The empty upstream family gives all natural inputs.",
+        "correspondence": {
+          "conclusion": "The target requires infinitely many positive natural inputs whose integer evaluations are all positive primes.",
+          "correspondence": "Primitivity makes a form with slope divisible by p rootless modulo p. The remaining roots are the negatives of the ratios used by Dickson. Their failure to cover a whole residue field is precisely the local hypothesis.",
+          "definitions": "A form is indexed by Fin k and has integer slope and intercept. Admissibility means that for each prime there is a residue where every form evaluates to a nonzero residue.",
+          "hypotheses": "A nonempty family has positive slopes and meets the prime-by-prime admissibility condition. Primitivity follows because a prime common to the slope and intercept would divide that form at every input.",
+          "reviewer": "site-review-Gyqlp_GXnVKwIDspzcAD8XhVRsY4CQEReXYNEGmLsfE",
+          "scope": "The target is the universal sufficiency question for prescribed families. Its one-form case follows from Dirichlet's theorem. Maynard's recurring tuples are chosen from a larger collection, and the fixed 2026 preprint uses the conjecture as a hypothesis.",
+          "source_statement": "Dickson's opening question across pages 155 and 156 asks about an infinite succession of positive integers. On page 156 the paragraph after Necessary Condition asks about sufficiency. The fixed modern formulation is Conjecture 1 on page 3 of Friedlander, Luca and Stoiciu."
+        },
+        "dependencies": "The target imports Mathlib for its standard integer and natural number operations, Nat.Prime and Set.Infinite. The comparison uses congruences, primitivity of a degree-one polynomial and the equivalence of infinitude with unboundedness on natural numbers.",
+        "domains": "The family size is a positive natural number. Coefficients and local witnesses are integers. The tested primes are positive natural primes embedded in the integers. The simultaneous inputs are positive naturals.",
+        "evidence": {
+          "audit_sha256": "d996f518a6a93f531446e407046ca773f4384f296b7c19a1fca8b429bd0df0ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8689454c10bb238ff3383778a1a4be052f4f47d533d225fe848f0eaebb84ab3e"
+        },
+        "nonvacuity": "The singleton form n and the pair n and n plus two both pass the local condition. The forms n and n plus one demonstrate how two roots can cover every residue modulo two.",
+        "preparer": "site-publication-35a0496ce11b6a1c8650207cf2bc63014862e9e4",
+        "reviewer": "site-review-Gyqlp_GXnVKwIDspzcAD8XhVRsY4CQEReXYNEGmLsfE",
+        "source_sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71",
+        "target_digest": "6defd2c4259f851f231d6de98bd75210ed3966710bef1d73725e05cf532b95cf"
+      },
       "source": {
         "authors": [
           "Leonard Eugene Dickson"
@@ -34,7 +58,7 @@
         "revision": "35a0496ce11b6a1c8650207cf2bc63014862e9e4",
         "sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6defd2c4259f851f231d6de98bd75210ed3966710bef1d73725e05cf532b95cf"
     }
   }
