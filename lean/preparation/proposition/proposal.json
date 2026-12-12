@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 1$ and let $f_i(x)=a_i x+b_i$ for $1\\le i\\le k$, where $a_i,b_i\\in\\mathbb{Z}$",
+      "id": "finite-integer-affine-family",
+      "lean_fragment": "∀ (k : ℕ) (a b : Fin k → ℤ), 0 < k →\n  (∀ i : Fin k, 0 < a i) →\n  let f : Fin k → ℤ → ℤ := fun i x => a i * x + b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $a_i,b_i\\in\\mathbb{Z}$ and $a_i>0$",
+      "id": "positive-slopes",
+      "lean_fragment": "(∀ i : Fin k, 0 < a i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Having no fixed prime divisor means that for every prime $p$ there is an integer $r$ such that $p\\nmid f_i(r)$ for every $i$. Equivalently, no prime divides $\\prod_{i=1}^{k} f_i(r)$ for every integer $r$.",
+      "id": "prime-by-prime-admissibility",
+      "lean_fragment": "(∀ p : ℕ, Nat.Prime p → ∃ r : ℤ, ∀ i : Fin k, ¬ ((p : ℤ) ∣ f i r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ for which $f_1(n),\\ldots,f_k(n)$ are all prime numbers?",
+      "id": "infinitely-many-positive-inputs",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ ∀ i : Fin k, Nat.Prime (Int.toNat (f i (n : ℤ)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime values in the conclusion are positive.",
+      "id": "positive-prime-values",
+      "lean_fragment": "Nat.Prime (Int.toNat (f i (n : ℤ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35a0496ce11b6a1c8650207cf2bc63014862e9e4",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish simultaneous prime values at arbitrarily large positive inputs for every admissible family. A disproof would give an admissible family with only finitely many simultaneous prime inputs.",
+      "credit": "Leonard Eugene Dickson posed the sufficiency question in 1904. John B. Friedlander, Florian Luca and Mihai Stoiciu give the modern statement. Dirichlet's theorem gives the single-form case. James Maynard proved the existence of some recurring shift tuples of every size. The Formal Conjectures Authors give an equivalent formulation in Lean.",
+      "motivation": "Dirichlet's theorem guarantees infinitely many primes in a single arithmetic progression when its slope and intercept are relatively prime. Dickson asks when a prescribed family of progressions can all give primes at the same input.",
+      "statement": "Let $k\\ge 1$ and let $f_i(x)=a_i x+b_i$ for $1\\le i\\le k$, where $a_i,b_i\\in\\mathbb{Z}$ and $a_i>0$. Assume that the family has no fixed prime divisor. Are there infinitely many positive integers $n$ for which $f_1(n),\\ldots,f_k(n)$ are all prime numbers?",
+      "title": "Dickson's Conjecture on Simultaneous Prime Values"
+    },
+    "zh": {
+      "contribution": "证明将说明每组可容许的线性式都能在任意给定界限之后同时取素数值。否证将给出一组可容许的线性式，使它们只有有限多个同时取素数值的输入。",
+      "credit": "伦纳德·尤金·迪克森于 1904 年提出充分性问题。约翰·弗里德兰德、弗洛林·卢卡和米哈伊·斯托伊丘给出了现代陈述。单个线性式的情形由狄利克雷定理解决。詹姆斯·梅纳德证明每种大小都有某些偏移元组能无穷多次同时给出素数。Formal Conjectures 作者给出了等价的 Lean 表述。",
+      "motivation": "狄利克雷定理保证斜率与截距互素的单个等差数列中有无穷多个素数。Dickson 问的是，给定一组线性式，什么时候能在同一个输入处同时得到素数。",
+      "statement": "设 $k\\ge 1$，给定 $f_i(x)=a_i x+b_i$（$1\\le i\\le k$），其中 $a_i,b_i\\in\\mathbb{Z}$ 且 $a_i>0$。假设这一组多项式没有固定素因子。是否有无穷多个正整数 $n$，使得 $f_1(n),\\ldots,f_k(n)$ 都是素数？",
+      "title": "关于线性多项式同时取素数值的 Dickson 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1A8-DicksonConjectureOnSimultaneousPrimeValues",
+  "review_scope": {
+    "boundary_cases": "Primes above the family size are automatic after primitivity. A single simultaneous event can have a prime value equal to a local obstructing prime. Positive slopes place such events before a finite threshold for that prime. The empty upstream family gives all natural inputs.",
+    "correspondence": {
+      "conclusion": "The target requires infinitely many positive natural inputs whose integer evaluations are all positive primes.",
+      "correspondence": "Primitivity makes a form with slope divisible by p rootless modulo p. The remaining roots are the negatives of the ratios used by Dickson. Their failure to cover a whole residue field is precisely the local hypothesis.",
+      "definitions": "A form is indexed by Fin k and has integer slope and intercept. Admissibility means that for each prime there is a residue where every form evaluates to a nonzero residue.",
+      "hypotheses": "A nonempty family has positive slopes and meets the prime-by-prime admissibility condition. Primitivity follows because a prime common to the slope and intercept would divide that form at every input.",
+      "reviewer": "site-review-Gyqlp_GXnVKwIDspzcAD8XhVRsY4CQEReXYNEGmLsfE",
+      "scope": "The target is the universal sufficiency question for prescribed families. Its one-form case follows from Dirichlet's theorem. Maynard's recurring tuples are chosen from a larger collection, and the fixed 2026 preprint uses the conjecture as a hypothesis.",
+      "source_statement": "Dickson's opening question across pages 155 and 156 asks about an infinite succession of positive integers. On page 156 the paragraph after Necessary Condition asks about sufficiency. The fixed modern formulation is Conjecture 1 on page 3 of Friedlander, Luca and Stoiciu."
+    },
+    "dependencies": "The target imports Mathlib for its standard integer and natural number operations, Nat.Prime and Set.Infinite. The comparison uses congruences, primitivity of a degree-one polynomial and the equivalence of infinitude with unboundedness on natural numbers.",
+    "domains": "The family size is a positive natural number. Coefficients and local witnesses are integers. The tested primes are positive natural primes embedded in the integers. The simultaneous inputs are positive naturals.",
+    "nonvacuity": "The singleton form n and the pair n and n plus two both pass the local condition. The forms n and n plus one demonstrate how two roots can cover every residue modulo two.",
+    "preparer": "site-publication-35a0496ce11b6a1c8650207cf2bc63014862e9e4",
+    "reviewer": "site-review-Gyqlp_GXnVKwIDspzcAD8XhVRsY4CQEReXYNEGmLsfE",
+    "source_sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71",
+    "target_digest": "6defd2c4259f851f231d6de98bd75210ed3966710bef1d73725e05cf532b95cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonard Eugene Dickson"
+    ],
+    "locator": "The Messenger of Mathematics 33 (1904), pp. 155–156. The paragraph after “Necessary Condition” asks whether the local condition is sufficient. The opening paragraph specifies infinitely many positive integer inputs.",
+    "path": "README.md",
+    "prior_credit": "Dickson posed the sufficiency problem. Friedlander, Luca and Stoiciu give the modern affine-linear statement. Dirichlet’s theorem settles the single-form case. Maynard answers the separate question about the existence of some recurring fixed tuple of every size. The Formal Conjectures Authors supplied an equivalent Lean formulation.",
+    "revision": "35a0496ce11b6a1c8650207cf2bc63014862e9e4",
+    "sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71"
+  },
+  "source_digest": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71",
+  "sources": {
+    "README.md": {
+      "sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (k : ℕ) (a b : Fin k → ℤ), 0 < k →\n  (∀ i : Fin k, 0 < a i) →\n  let f : Fin k → ℤ → ℤ := fun i x => a i * x + b i\n  (∀ p : ℕ, Nat.Prime p → ∃ r : ℤ, ∀ i : Fin k, ¬ ((p : ℤ) ∣ f i r)) →\n  Set.Infinite {n : ℕ | 0 < n ∧ ∀ i : Fin k, Nat.Prime (Int.toNat (f i (n : ℤ)))}\n)\n",
+    "state": "preparing",
+    "target_digest": "6defd2c4259f851f231d6de98bd75210ed3966710bef1d73725e05cf532b95cf"
+  },
+  "target_id": "proposition"
+}

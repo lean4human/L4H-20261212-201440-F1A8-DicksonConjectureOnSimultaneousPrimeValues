@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin k relabels the one-based manuscript indices. Duplicates can be removed or restored without changing the set of simultaneous prime inputs.",
+      "clause": "finite-integer-affine-family",
+      "conclusion": "For every family meeting the hypotheses, the target asks for infinitely many inputs shared by all forms.",
+      "definitions": "The two coefficient functions give the slope and intercept. The local definition evaluates each affine form over the integers.",
+      "dependencies": "Natural numbers encode the size. Fin k indexes the family, and integer addition and multiplication evaluate its forms.",
+      "hypotheses": "The size condition selects nonempty families. The next two hypotheses impose positive slopes and joint admissibility.",
+      "nonvacuity": "The single form n is an admissible nonempty family. The pair n and n plus two is admissible as well.",
+      "quantifiers": "The proposition ranges over every positive family size and every pair of integer coefficient functions on that index type.",
+      "scope_and_credit": "Dickson introduces a finite collection of primitive integer forms on page 155. Friedlander, Luca and Stoiciu give the explicit modern affine statement for families of size at least two. Dirichlet covers the size-one case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one excludes zero slopes. A negative slope yields positive values at only finitely many positive inputs. Negative intercepts are allowed.",
+      "clause": "positive-slopes",
+      "conclusion": "Each form eventually exceeds any given bound on the positive integer input ray. A finite family has a common threshold for any given value bound.",
+      "definitions": "A slope is the integer coefficient of the variable. A strictly positive slope gives a polynomial of degree one.",
+      "dependencies": "The eventual value bound follows from strict growth of each integer affine form and a maximum over finitely many thresholds.",
+      "hypotheses": "The slope is strictly positive and the intercept may be any integer.",
+      "nonvacuity": "The forms n and n minus two satisfy the slope condition and joint admissibility, including at the prime two.",
+      "quantifiers": "The strict inequality applies to every form in the prescribed family.",
+      "scope_and_credit": "Friedlander, Luca and Stoiciu state the strict sign explicitly on page 3. Dickson's opening question uses degree-one forms and positive prime values along an infinite positive input sequence, which forces the same sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a primitive form, a prime dividing its slope gives no root. Each remaining form excludes one residue class. A prime larger than the family size always leaves a class. An integer witness has arbitrarily large positive representatives in its class.",
+      "clause": "prime-by-prime-admissibility",
+      "conclusion": "The implication asks whether this obstruction test suffices for infinitely many simultaneous positive prime values.",
+      "definitions": "The natural prime is cast to an integer for divisibility. A prime divides a finite product exactly when it divides at least one factor.",
+      "dependencies": "Reduction modulo p preserves evaluation. Inverting slopes prime to p gives the roots as the negatives of Dickson's ratios. Euclid's lemma gives the product equivalence.",
+      "hypotheses": "The modular condition leaves at least one residue class outside the roots of all forms for each prime. It forces each slope and intercept to be relatively prime.",
+      "nonvacuity": "The pair n and n plus two leaves an odd class modulo two. For larger primes it excludes at most two classes.",
+      "quantifiers": "For each natural prime p, a single integer witness r must work for all forms. The witness may depend on p.",
+      "scope_and_credit": "Dickson's page 156 criterion forbids a full set of distinct ratios modulo p among forms with invertible slopes. Under his primitivity premise, it is exactly the frozen admissibility test. The sufficiency paragraph immediately follows that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bounded set of positive integers is finite. The families obtained by translating the variable by any nonnegative integer have the same slopes and admissibility. A universal existence statement for those translated families gives a success above every cutoff.",
+      "clause": "infinitely-many-positive-inputs",
+      "conclusion": "Infinitude is equivalent to a simultaneous prime input beyond every cutoff. For any fixed lower bound on the prime values, the positive slopes let every form exceed that bound past a common input threshold.",
+      "definitions": "The set uses natural numbers with a strict positivity guard. The cast sends the shared input into the integer evaluation domain.",
+      "dependencies": "Finite initial segments of the naturals give the equivalence with unboundedness. Modulo p, translation is a bijection on residues and preserves the local hypothesis.",
+      "hypotheses": "The family size, slope condition and local condition are fixed before taking the set of successful inputs.",
+      "nonvacuity": "The form n has infinitely many successful positive inputs by infinitude of primes. A simultaneous prime event at one input alone can occur for obstructed forms, as n and n plus one do at input two.",
+      "quantifiers": "The set is infinite for each prescribed admissible family. For each member n, the prime test holds for every form at that same input.",
+      "scope_and_credit": "Dickson's opening question specifies an infinite succession of positive integers. The preceding argument for his Necessary Condition uses prime values above p. Theorem 1.2 of Maynard supplies some recurring shift tuples of each size and has an existential choice of tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative values and zero convert to zero. Both zero and one fail primality. Upstream natAbs agrees with Int.toNat on the common positive tail, so any additional upstream successes lie in a finite initial segment.",
+      "clause": "positive-prime-values",
+      "conclusion": "A value passes the Lean test exactly when the original integer value is a positive prime.",
+      "definitions": "Int.toNat agrees with a nonnegative integer's natural value and sends negative integers to zero. Nat.Prime requires a natural number at least two.",
+      "dependencies": "This interpretation uses the standard semantics of Int.toNat and Nat.Prime. The comparison with the upstream declaration uses preservation of infinitude under deleting finitely many indices.",
+      "hypotheses": "Evaluation stays over the integers until the conclusion applies the conversion. Positive slopes make all evaluated forms positive on a common tail.",
+      "nonvacuity": "For the form n at input two, the converted value is two and it passes the prime test.",
+      "quantifiers": "At every successful shared input, the primality predicate holds for every index.",
+      "scope_and_credit": "The Formal Conjectures Authors use degree-one polynomials with positive leading coefficients and absolute values for primality. The positive tail identifies their infinitude conclusion with the frozen one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8689454c10bb238ff3383778a1a4be052f4f47d533d225fe848f0eaebb84ab3e",
+  "repository": "lean4human/L4H-20261212-201440-F1A8-DicksonConjectureOnSimultaneousPrimeValues",
+  "reviewer_operation": "site-review-Gyqlp_GXnVKwIDspzcAD8XhVRsY4CQEReXYNEGmLsfE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Dickson, The Messenger of Mathematics 33 (1904), pages 155 and 156, introduces relatively prime coefficient pairs and asks for an “infinite succession of positive integers.” On page 156 his argument preceding Necessary Condition concerns prime values greater than p. The next paragraph proposes sufficiency as a problem. A prime dividing the slope of a primitive form never divides its value. Every other form excludes exactly one class modulo that prime. The excluded classes are the negatives of Dickson's ratios, so a cover occurs exactly when his distinct-ratios condition fails. There are too few roots to cover a prime field when the prime exceeds the family size. In the reverse direction, local admissibility forces every coefficient pair to be primitive. The statement under Necessary Condition says “for at least one integer n.” A value equal to the obstructing prime can give an isolated success, as with n and n plus one at input two. For a fixed prime the positive slopes make all values exceed that prime past a common threshold. This gives the necessary condition for the infinite-input question. The modern statement on page 3 of Friedlander, Luca and Stoiciu specifies the positive slopes, the product test and the infinite positive inputs. Its size-one extension is Dirichlet's theorem. Infinitely many successful positive inputs are equivalent to a success above every given cutoff. For any prescribed value bound, all forms exceed that bound on a common tail. Even the universal claim of one successful positive input for each admissible family yields the unbounded version by applying it to each translate of the family and shifting the input back. Each translate preserves the local witnesses by subtracting the translation from their residues. At the pinned Formal Conjectures declaration, the Bunyakovsky condition gives a positive leading coefficient and irreducibility. Admissibility forces a primitive linear polynomial, which is irreducible because any constant nonunit factor would divide both coefficients. Conversely an upstream degree-one polynomial supplies its slope and intercept, and its Schinzel witnesses already belong to the integer witness domain. An integer witness for the frozen test lifts to a natural witness in the same residue class. Enumerating an upstream finite set gives the frozen indexed family. Removing repetitions from a frozen family leaves all predicates unchanged, and the empty upstream set is automatic. After a finite threshold all evaluations are positive, so absolute value and the conversion to naturals agree. This establishes equivalence in both directions. The saved references credit Dickson as the proposer. Maynard's Theorem 1.2 gives some recurring fixed shift tuples of each size. The 12 November 2026 version of Kozachinskiy, Pasten and Vidaux explicitly uses Dickson as hypothesis Z of Theorem 1.1. Maynard is a background reference. The dated preprint supports the saved open-as-of role. The target is registered as an open question. The English and Chinese statement and assumptions preserve the same domains, inequalities and order of quantifiers. All twenty-six inline formula occurrences render in KaTeX 0.19.1, including integer coefficients, nondivisibility and the indexed product. The frozen Lean file matches the registered target digest.",
+  "source_digest": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71",
+  "target_id": "proposition"
+}
