@@ -31,8 +31,8 @@
         "locator": "The Messenger of Mathematics 33 (1904), pp. 155–156. The paragraph after “Necessary Condition” asks whether the local condition is sufficient. The opening paragraph specifies infinitely many positive integer inputs.",
         "path": "README.md",
         "prior_credit": "Dickson posed the sufficiency problem. Friedlander, Luca and Stoiciu give the modern affine-linear statement. Dirichlet’s theorem settles the single-form case. Maynard answers the separate question about the existence of some recurring fixed tuple of every size. The Formal Conjectures Authors supplied an equivalent Lean formulation.",
-        "revision": "2bc9ab9474aac88c3176b0bf50b9270bc9fe036d",
-        "sha256": "a800f6ea8d53c789486f76049c35ee49f4fb2950e0939818a21e723316875567"
+        "revision": "35a0496ce11b6a1c8650207cf2bc63014862e9e4",
+        "sha256": "a10e6a8ea3c321b5a301743074ad63915d0ab8f5adde22596584f2ec7a39bc71"
       },
       "state": "preparing",
       "target_digest": "6defd2c4259f851f231d6de98bd75210ed3966710bef1d73725e05cf532b95cf"
